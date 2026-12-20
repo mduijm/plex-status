@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Plex",
+    "url": "https://plex.duijm.com/identity",
+    "icon": "https://status.duijm.com/plex.svg",
+    "slug": "plex",
+    "status": "up",
+    "uptime": "100.00%",
+    "uptimeDay": "100.00%",
+    "uptimeWeek": "100.00%",
+    "uptimeMonth": "100.00%",
+    "uptimeYear": "100.00%",
+    "time": 493,
+    "timeDay": 493,
+    "timeWeek": 493,
+    "timeMonth": 493,
+    "timeYear": 493,
+    "dailyMinutesDown": {}
+  }
+]
