@@ -29,6 +29,7 @@ status-website:
     De controle wordt ongeveer iedere vijf minuten uitgevoerd.
     Bij een storing vind je hieronder de laatste informatie;
     de oorzaak wordt toegevoegd zodra die bekend is.
+    De meetgeschiedenis begint op 20 december 2026.
   navbar:
     - title: Status
       href: /

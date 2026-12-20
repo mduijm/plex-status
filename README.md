@@ -33,6 +33,8 @@ volg daarbij de [Upptime-onderhoudsdocumentatie](https://upptime.js.org/docs/sch
   Er is geen persoonlijke PAT, Plex-token of DNS-token in deze repository nodig.
 - Actions zijn op vaste commits gezet. Updates daarvan zijn bewuste beheertaken;
   de standaard automatische Upptime-template-updater is niet geïnstalleerd.
+- De publicatiejob verplicht HTTPS zodra GitHub het domeincertificaat heeft
+  uitgegeven. Bij de eerste domeinkoppeling kan DNS-/certificaatverwerking duren.
 - Bewaar de site los van interne serverconfiguratie en monitoring.
 
 Deze README kan door de Upptime-samenvatting worden aangevuld. De configuratie
