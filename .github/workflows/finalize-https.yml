@@ -1,0 +1,50 @@
+name: Rond HTTPS-uitgifte af
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+
+concurrency:
+  group: plex-https-provisioning
+  cancel-in-progress: false
+
+jobs:
+  finalize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Wacht op geldig domeincertificaat en verplicht HTTPS
+        shell: bash
+        run: |
+          set -eu
+          for attempt in $(seq 1 50); do
+            if curl --fail --silent --show-error --connect-timeout 5 --max-time 10 \
+              https://status.duijm.com/ -o "$RUNNER_TEMP/plex-status.html" 2>/dev/null; then
+              if grep -q 'Plex' "$RUNNER_TEMP/plex-status.html"; then
+                if gh api --method PUT "repos/$GITHUB_REPOSITORY/pages" -F https_enforced=true >/dev/null 2>&1; then
+                  echo "HTTPS-certificaat geldig; HTTPS is nu verplicht."
+                  exit 0
+                fi
+              fi
+            fi
+            echo "Controle $attempt: GitHub verwerkt DNS/certificaat nog; opnieuw over 45 seconden."
+            sleep 45
+          done
+          echo "GitHub heeft het certificaat nog niet afgerond; controleer de Pages-instellingen."
+          exit 1
+      - name: Controleer definitieve status en HTTPS-redirect
+        shell: bash
+        run: |
+          curl --fail --silent --show-error --location --max-time 15 \
+            https://status.duijm.com/ -o "$RUNNER_TEMP/plex-status.html"
+          grep -q 'Plex' "$RUNNER_TEMP/plex-status.html"
+          gh api "repos/$GITHUB_REPOSITORY/pages" \
+            --jq '{cname,https_enforced,certificate:.https_certificate.state}'
+          redirect=$(curl --silent --show-error --max-time 10 --output /dev/null \
+            --write-out '%{redirect_url}' http://status.duijm.com/)
+          test "$redirect" = 'https://status.duijm.com/'

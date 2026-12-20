@@ -35,6 +35,10 @@ volg daarbij de [Upptime-onderhoudsdocumentatie](https://upptime.js.org/docs/sch
   de standaard automatische Upptime-template-updater is niet geïnstalleerd.
 - De publicatiejob verplicht HTTPS zodra GitHub het domeincertificaat heeft
   uitgegeven. Bij de eerste domeinkoppeling kan DNS-/certificaatverwerking duren.
+- De handmatige workflow `Rond HTTPS-uitgifte af` kan die eerste uitgifte maximaal
+  circa 40 minuten volgen, controleert het certificaat met normale TLS-validatie
+  en schakelt daarna HTTPS-verplichting in. Deze workflow draait ook zonder dat
+  een computer thuis beschikbaar is.
 - Bewaar de site los van interne serverconfiguratie en monitoring.
 
 Deze README kan door de Upptime-samenvatting worden aangevuld. De configuratie
