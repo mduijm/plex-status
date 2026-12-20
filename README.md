@@ -1,0 +1,39 @@
+# Plex · Serverstatus
+
+Publieke statuspagina: **https://status.duijm.com/**
+
+Deze repository gebruikt [Upptime](https://upptime.js.org/) om alleen de publieke
+Plex-bereikbaarheid te meten. De metingen en website draaien op GitHub en blijven
+onafhankelijk van het thuisnetwerk. Uptime Kuma blijft intern.
+
+De controle vraagt het bestaande publieke Plex identity-endpoint via HTTPS op,
+vereist HTTP 200 én een echte Plex XML-respons. Er is geen Plex-token nodig.
+Beschikbaarheid van dit endpoint garandeert geen succesvolle afspeelsessie.
+
+## Storingen en onderhoud
+
+Upptime opent automatisch een issue bij onbereikbaarheid en sluit dat na herstel.
+Voeg aan dat issue een korte publieke update toe wanneer de oorzaak bekend is.
+Beschrijf alleen wat voor gebruikers relevant is, bijvoorbeeld onderhoud,
+serverherstart of een bevestigde verbindingsstoring. Vermeld geen tokens,
+interne IP-adressen, gebruikersnamen, bibliotheekinhoud of ruwe logregels.
+
+Gebruik bij een onbekende oorzaak: “Plex is momenteel niet bereikbaar. De oorzaak
+wordt onderzocht. Hier volgt een update zodra er meer bekend is.”
+
+Voor gepland onderhoud kun je een issue met het label `maintenance` maken;
+volg daarbij de [Upptime-onderhoudsdocumentatie](https://upptime.js.org/docs/scheduled-maintenance/).
+
+## Beheer
+
+- `.upptimerc.yml`: alleen Plex, Nederlandse teksten en het statusdomein.
+- `Plex bereikbaarheid`: ongeveer iedere vijf minuten; GitHub kan runs vertragen.
+- `Publiceer statuspagina`: bouwt de Upptime-site en publiceert via GitHub Pages.
+- Alleen tijdelijke, repositorygebonden `GITHUB_TOKEN`-rechten worden gebruikt.
+  Er is geen persoonlijke PAT, Plex-token of DNS-token in deze repository nodig.
+- Actions zijn op vaste commits gezet. Updates daarvan zijn bewuste beheertaken;
+  de standaard automatische Upptime-template-updater is niet geïnstalleerd.
+- Bewaar de site los van interne serverconfiguratie en monitoring.
+
+Deze README kan door de Upptime-samenvatting worden aangevuld. De configuratie
+en workflows blijven de bron voor het beheer.

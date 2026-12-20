@@ -1,0 +1,99 @@
+owner: mduijm
+repo: plex-status
+user-agent: mduijm
+secrets: []
+skipDeleteIssues: true
+skipDescriptionUpdate: true
+skipTopicsUpdate: true
+skipHomepageUpdate: true
+
+sites:
+  - name: Plex
+    slug: plex
+    url: https://plex.duijm.com/identity
+    icon: https://status.duijm.com/plex.svg
+    expectedStatusCodes: [200]
+    __dangerous__body_down_if_regex_missing: '<MediaContainer\b[^>]*\bmachineIdentifier='
+    maxResponseTime: 5000
+    maxRedirects: 3
+
+status-website:
+  cname: status.duijm.com
+  name: Plex · Serverstatus
+  theme: night
+  logoUrl: https://status.duijm.com/plex.svg
+  faviconSvg: https://status.duijm.com/plex.svg
+  introTitle: "**Plex**, even kijken of alles werkt."
+  introMessage: >-
+    Hier zie je of de Plex-server van buitenaf bereikbaar is.
+    De controle wordt ongeveer iedere vijf minuten uitgevoerd.
+    Bij een storing vind je hieronder de laatste informatie;
+    de oorzaak wordt toegevoegd zodra die bekend is.
+  navbar:
+    - title: Status
+      href: /
+    - title: Plex openen
+      href: https://app.plex.tv/
+
+i18n:
+  locale: nl-NL
+  activeIncidents: Actuele storingen
+  allSystemsOperational: Plex is bereikbaar
+  incidentReport: "Bekijk melding #$NUMBER →"
+  activeIncidentSummary: "Gemeld op $DATE · $POSTS updates"
+  incidentTitle: "Storingsmelding $NUMBER"
+  incidentDetails: Details en updates
+  incidentFixed: Opgelost
+  incidentOngoing: In onderzoek
+  incidentOpenedAt: Gemeld op
+  incidentClosedAt: Opgelost op
+  incidentViewOnGitHub: Bekijk updates op GitHub
+  incidentCommentSummary: "Update op $DATE door $AUTHOR"
+  incidentBack: ← Alle storingen
+  pastIncidents: Eerdere storingen
+  pastIncidentsResolved: "Opgelost binnen $MINUTES minuten · $POSTS updates"
+  liveStatus: Bereikbaarheid
+  overallUptime: "Beschikbaarheid: $UPTIME"
+  overallUptimeTitle: Beschikbaarheid
+  averageResponseTime: "Gemiddelde reactietijd: $TIME ms"
+  averageResponseTimeTitle: Gemiddelde reactietijd
+  sevelDayResponseTime: Reactietijd over 7 dagen
+  responseTimeMs: Reactietijd (ms)
+  up: Bereikbaar
+  down: Niet bereikbaar
+  degraded: Vertraagd
+  ms: ms
+  loading: Status laden
+  navGitHub: GitHub
+  footer: "Statuspagina mogelijk gemaakt door [Upptime](https://upptime.js.org). Metingen tonen bereikbaarheid; afspelen kan ook van je eigen verbinding afhangen."
+  rateLimitExceededTitle: Even wachten
+  rateLimitExceededIntro: Er zijn tijdelijk te veel statusverzoeken gedaan. Probeer het later opnieuw.
+  rateLimitExceededWhatDoesErrorMean: Wat betekent dit?
+  rateLimitExceededErrorMeaning: GitHub beperkt tijdelijk het ophalen van nieuwe statusgegevens vanaf jouw internetadres.
+  rateLimitExceededErrorHowCanFix: Wat kan ik doen?
+  rateLimitExceededErrorFix: Wacht even en laad de pagina later opnieuw. Je hoeft geen account of toegangstoken in te vullen.
+  rateLimitExceededGeneratePAT: Meer informatie
+  rateLimitExceededHasSet: Er is een toegangstoken opgeslagen.
+  rateLimitExceededRemoveToken: Token verwijderen
+  rateLimitExceededGitHubPAT: GitHub-toegangstoken
+  rateLimitExceededCopyPastePAT: Toegangstoken
+  rateLimitExceededSaveToken: Opslaan
+  errorTitle: Status tijdelijk niet beschikbaar
+  errorIntro: De nieuwste statusgegevens konden niet worden opgehaald.
+  errorText: Probeer het over enkele ogenblikken opnieuw.
+  errorHome: Terug naar de statuspagina
+  pastScheduledMaintenance: Eerder onderhoud
+  scheduledMaintenance: Gepland onderhoud
+  scheduledMaintenanceSummaryStarted: "Gestart op $DATE · $DURATION minuten"
+  scheduledMaintenanceSummaryStarts: "Start op $DATE · $DURATION minuten"
+  startedAt: Gestart op
+  startsAt: Start op
+  duration: Duur
+  durationMin: "$DURATION minuten"
+  incidentCompleted: Afgerond
+  incidentScheduled: Gepland
+  duration24H: 24 uur
+  duration7D: 7 dagen
+  duration30D: 30 dagen
+  duration1Y: 1 jaar
+  durationAll: alles
