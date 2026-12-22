@@ -43,3 +43,12 @@ volg daarbij de [Upptime-onderhoudsdocumentatie](https://upptime.js.org/docs/sch
 
 Deze README kan door de Upptime-samenvatting worden aangevuld. De configuratie
 en workflows blijven de bron voor het beheer.
+
+## Externe planning (voorbereid)
+
+GitHub heeft bij deze repository controles uren vertraagd. Een Cloudflare Worker
+voor het iedere twee minuten starten van de bestaande controle is voorbereid in
+[external-scheduler](external-scheduler/README.md). Deze is nog niet geactiveerd:
+hiervoor zijn beperkte Cloudflare Workers-toegang en een repositorygebonden
+GitHub Actions-token nodig. Tot activering blijft de bestaande GitHub-planning
+actief en is snelle detectie niet gegarandeerd.
