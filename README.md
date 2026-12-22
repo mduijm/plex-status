@@ -1,3 +1,5 @@
+> **Vervangen op 22 december 2026:** [status.duijm.com](https://status.duijm.com/) draait nu op HetrixTools met controles iedere minuut. Alle workflows in deze repository zijn uitgeschakeld. De Cloudflare-planner is niet geactiveerd. Onderstaande Upptime-documentatie is historisch; de actuele handleiding staat in [PALMServer](https://github.com/mduijm/PALMServer#publieke-plex-statuspagina-beheren-hetrixtools).
+
 # Plex · Serverstatus
 
 Publieke statuspagina: **https://status.duijm.com/**
